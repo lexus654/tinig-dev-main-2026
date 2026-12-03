@@ -1,0 +1,22 @@
+.frame {
+  position: relative;
+  width: 100%;
+  background: #0b1430;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.video,
+.canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+
+.video {
+  object-fit: contain;
+}
+
+.canvas {
+  pointer-events: none;
+}

@@ -1,73 +1,70 @@
+import Head from "next/head";
 import Image from "next/image";
-import dictionary from "../../assets/dictionary.png";
-import tts from "../../assets/tts.png";
-import clock from "../../assets/clock.png";
-import baybayin from "../../assets/baybayin.png";
-import { Imag } from "@tensorflow/tfjs";
+import Link from "next/link";
+import dictionary from "@/assets/dictionary.png";
+import clock from "@/assets/clock.png";
+import tts from "@/assets/tts.png";
+import baybayin from "@/assets/baybayin.png";
 import style from "./features.module.css";
-import Bihasa from "@/components/instructions/Bihasa";
-import Dikta from "@/components/instructions/Dikta";
-import Signayo from "@/components/instructions/Signayo";
 
-function Features() {
+const FEATURES = [
+  {
+    icon: clock,
+    name: "Real-time translation",
+    text: "Signs are read live from your camera, so conversations keep their pace.",
+    link: { href: "/product", label: "Try sign to voice" },
+  },
+  {
+    icon: tts,
+    name: "Text to speech",
+    text: "Translated Filipino Sign Language is spoken aloud in the voice you choose.",
+    link: { href: "/product", label: "Choose a voice" },
+  },
+  {
+    icon: dictionary,
+    name: "Dictionary",
+    text: "Hundreds of signs by category, from the alphabet to greetings and places in town, for learning FSL and talking with the Deaf community.",
+    link: { href: "/dictionary", label: "Browse the dictionary" },
+  },
+  {
+    icon: baybayin,
+    name: "Baybayin",
+    text: "Every translation and dictionary word is also written in Baybayin, to help keep the Filipino script alive.",
+    link: { href: "/dictionary", label: "See words in Baybayin" },
+  },
+];
+
+export default function Features() {
   return (
-    <div className={style.container}>
-      <h1 className={style.heading}>
-        Let us Introduce our <span>UNIQUE PRODUCT </span> Features
-      </h1>
-      <div className={style.insideContainer}>
-        <div className={style.card}>
-          <Image
-            className={style.roundedImage}
-            src={dictionary}
-            alt="dictionary"
-          ></Image>
-          <p className={style.name}>Dictionary</p>
-          <p className={style.description}>
-            These dictionary features are essential for a comprehensive
-            understanding of Filipino Sign Language, improving communication
-            within the Deaf community .
+    <>
+      <Head>
+        <title>Features · Tinig</title>
+      </Head>
+      <div className="page">
+        <div className={style.head}>
+          <h1>What Tinig does</h1>
+          <p className="lede">
+            Tinig is built for conversations between Deaf and hearing Filipinos, and for anyone
+            learning Filipino Sign Language.
           </p>
         </div>
-        <div className={style.card}>
-          <Image
-            className={style.roundedImage}
-            src={clock}
-            alt="Real Time"
-          ></Image>
-          <p className={style.name}>Real-time</p>
-          <p className={style.description}>
-            Our product's real-time features empower users to communicate
-            smoothly and seamlessly, enhancing their overall experience.
-          </p>
-        </div>
-        <div className={style.card}>
-          <Image
-            className={style.roundedImage}
-            src={tts}
-            alt="Text-to-Speech "
-          ></Image>
-          <p className={style.name}>Text-to-Speech </p>
-          <p className={style.description}>
-            We have incorporated Text-to-Speech for the translated Filipino Sign
-            Language (FSL) text, enhancing accessibility and user convenience.
-          </p>
-        </div>
-        <div className={style.card}>
-          <Image
-            className={style.roundedImage}
-            src={baybayin}
-            alt="Baybayin"
-          ></Image>
-          <p className={style.name}>Baybayin</p>
-          <p className={style.description}>
-            Baybayin translation of the Filipino Sign Language (FSL) output text
-            to aid in understanding and learning the culture of Filipino
-            language.
-          </p>
-        </div>
+        <ul className={style.list}>
+          {FEATURES.map((f) => (
+            <li key={f.name} className={style.item}>
+              <div className={style.icon}>
+                <Image src={f.icon} alt="" sizes="56px" />
+              </div>
+              <div className={style.body}>
+                <h2>{f.name}</h2>
+                <p>{f.text}</p>
+                <Link className={style.link} href={f.link.href}>
+                  {f.link.label}
+                </Link>
+              </div>
+            </li>
+          ))}
+        </ul>
       </div>
-    </div>
+    </>
   );
 }
-export default Features;

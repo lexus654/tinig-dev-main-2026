@@ -1,73 +1,48 @@
-.container {
-  display: flex;
-  /* justify-content: center; */
-  align-items: start;
-  width: 1080px;
-}
-.banner {
-  height: 620px;
-  width: auto;
-}
-.rightContainer {
-  display: flex;
-  flex-direction: column;
-  justify-content: start;
-  align-items: start;
-  width: 100%;
-}
-.topPart {
-  background-image: url("../../assets/missionText.png");
-  width: 770px;
-  height: 160px;
-  position: absolute;
-  right: 160px;
-  display: flex;
-  justify-content: center;
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
+  gap: 40px 64px;
   align-items: center;
 }
-.topPart {
-  font-family: "Nunito", sans-serif;
-  font-style: normal;
-  font-weight: 500;
-  font-size: 36px;
-  line-height: 130.9%;
-  color: #000000;
-}
-.topPart span {
-  font-weight: 700;
-}
-.botPart {
-  display: flex;
-  margin-top: 260px;
-  margin-left: 10px;
+
+.picture img {
+  width: 100%;
+  height: auto;
+  display: block;
 }
 
-.mission {
-  margin-bottom: 170px;
+.text {
+  display: grid;
+  gap: 28px;
 }
-.missionText {
-  font-family: "Poppins", sans-serif;
-  font-style: normal;
-  font-weight: 400;
-  font-size: 36px;
-  line-height: 108.3%;
-  letter-spacing: -0.01em;
-  color: #000000;
+
+.text h1 {
+  color: var(--blue);
 }
-.botPartTwo .mission,
-.botPartTwo .vision {
-  font-family: "Nunito", sans-serif;
-  font-style: normal;
-  font-weight: 400;
-  font-size: 27px;
-  line-height: 130.9%;
-  color: #000000;
+
+.block {
+  border-left: 6px solid var(--sun);
+  padding-left: 22px;
+  display: grid;
+  gap: 6px;
 }
-.botPartTwo .vision {
-  margin-top: -65px;
+
+.block h2 {
+  font-size: 1.5rem;
 }
-.timeline {
-  margin-top: -80px;
-  height: auto;
-  width: 60px;
+
+.block p {
+  font-size: 1.25rem;
+  color: var(--ink-soft);
+  max-width: 40ch;
+}
+
+@media (max-width: 800px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .picture {
+    max-width: 380px;
+  }
 }

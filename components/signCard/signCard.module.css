@@ -1,0 +1,79 @@
+.card {
+  display: grid;
+  background: #fff;
+  border: 2px solid var(--blue-line);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.media {
+  position: relative;
+  aspect-ratio: 1;
+  background: var(--blue-soft);
+}
+
+.media img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.step {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 1;
+  min-width: 32px;
+  height: 32px;
+  padding: 0 8px;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  background: var(--blue);
+  color: #fff;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.caption {
+  display: grid;
+  gap: 2px;
+  padding: 12px 14px 14px;
+}
+
+.word {
+  font-family: var(--display);
+  font-stretch: 106%;
+  font-weight: 800;
+  font-size: 1.15rem;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.word::first-letter {
+  text-transform: uppercase;
+}
+
+.baybayin {
+  font-size: 1.35rem;
+  line-height: 1.5;
+  color: var(--blue);
+  overflow-wrap: anywhere;
+}
+
+.missing {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 160px;
+  padding: 52px 16px 20px;
+  border: 2px dashed var(--blue-line);
+  border-radius: var(--radius-lg);
+  color: var(--ink-soft);
+  text-align: center;
+}
+
+.missing strong {
+  color: var(--ink);
+}

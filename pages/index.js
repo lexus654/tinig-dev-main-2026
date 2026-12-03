@@ -1,129 +1,117 @@
-import { useEffect, useState } from "react";
-import * as tf from "@tensorflow/tfjs";
-import style from "./indexHome.module.css";
+import { useState } from "react";
 import Image from "next/image";
-import homeBanner from "../assets/homeBanner.png";
-import fsl from "../assets/signLanguage.png";
-import feat1 from "../assets/feratureLogo/feat1.webp";
-import feat2 from "../assets/feratureLogo/feat2.webp";
-import feat3 from "../assets/feratureLogo/feat3.webp";
 import Link from "next/link";
-// popup
-import Bihasa from "@/components/instructions/Bihasa";
-import Dikta from "@/components/instructions/Dikta";
-import Signayo from "@/components/instructions/Signayo";
+import style from "./indexHome.module.css";
+import homeBanner from "@/assets/homeBanner.png";
+import handAlphabet from "@/assets/signLanguage.png";
+import HowToDialog from "@/components/howto/HowToDialog";
+import TeamGrid from "@/components/team/TeamGrid";
+import { TOOLS } from "@/lib/tools";
+import { CATEGORIES } from "@/lib/signs";
 
-// team
-import Team from "./team";
+const SIGN_COUNT = CATEGORIES.reduce((n, c) => n + c.items.length, 0);
 
-// Combining the front page and Teams page. Adding a top layers
-function HomePage() {
-  const [isVisible, setIsVisible] = useState(false);
-  const [isVisible1, setIsVisible1] = useState(false);
-  const [isVisible2, setIsVisible2] = useState(false);
-
-  const showBihasa = () => {
-    setIsVisible(true);
-  };
-  const showDikta = () => {
-    setIsVisible1(true);
-  };
-  const showSignayo = () => {
-    setIsVisible2(true);
-  };
+export default function HomePage() {
+  const [howTo, setHowTo] = useState(null);
 
   return (
-    <div className={style.container}>
-      <div className={style.bannerText}>
-        <p className={style.header}>
-          Bridge the Communication Barrier using <span> TINIG </span>{" "}
-        </p>
-      </div>
-      <div className={style.topLayer}>
-        <div className={style.featureBox}>
-          <div className={style.imageBox}>
+    <>
+      <section className={style.hero}>
+        <span className={`${style.heroGlyph} baybayin`} aria-hidden="true">
+          ᜆᜒᜈᜒᜄ᜔
+        </span>
+        <div className={style.heroInner}>
+          <div className={style.heroText}>
+            <h1>Bridge the communication barrier with Tinig.</h1>
+            <p className={style.heroLede}>
+              Your hands become the voice that speaks your thoughts. Tinig turns Filipino Sign
+              Language into speech, and speech into signs.
+            </p>
+            <div className={style.heroActions}>
+              <Link className="btn btn-sun" href={TOOLS.bihasa.href}>
+                Start signing
+              </Link>
+              <Link className="btn btn-ghost" href="/dictionary">
+                Learn the signs
+              </Link>
+            </div>
+          </div>
+          <div className={style.heroPicture}>
+            <span className={style.sun} aria-hidden="true" />
             <Image
-              src={feat1}
-              className={style.feat1}
-              alt="Filipino Sign Languae to Voice"
-            ></Image>
-          </div>
-          <div className={style.nameBox}>
-            <p className={style.feat1Title}>BIHASA</p>
-            <p className={style.feat1Text}>Filipino Sign Languae to Voice</p>
-          </div>
-          <div className={style.instructBox}>
-            <button onClick={showBihasa}>How to Use?</button>
+              src={homeBanner}
+              alt="A girl signing in Filipino Sign Language"
+              priority
+              sizes="(max-width: 860px) 90vw, 520px"
+            />
           </div>
         </div>
-        {/* end */}
-        <div className={style.featureBox}>
-          <div className={style.imageBox}>
-            <Image
-              src={feat2}
-              className={style.feat2}
-              alt="Filipino Sign Languafe to Voice"
-            ></Image>
-          </div>
-          <div className={style.nameBox}>
-            <p className={style.feat2Title}>DIKTA</p>
-            <p className={style.feat2Text}>Voice to Filipino Sign Language</p>
-          </div>
-          <div className={style.instructBox}>
-            <button onClick={showDikta}>How to Use?</button>
-          </div>
-        </div>
-        {/* end */}
-        {/* disable signayo */}
-        {/* <div className={style.featureBox}>
-          <div className={style.imageBox}>
-            <Image
-              src={feat3}
-              className={style.feat3}
-              alt="Filipino Sign Languae to Voice"
-            ></Image>
-          </div>
-          <div className={style.nameBox}>
-            <p className={style.feat3Title}>SIGNAYO</p>
-            <p className={style.feat3Text}>Movies to Filipino Sign Language</p>
-          </div>
-          <div className={style.instructBox}>
-            <button onClick={showSignayo}>How to Use?</button>
-          </div>
-        </div> */}
-      </div>
-      {/* inside container */}
-      <div className={style.insideContainer}>
-        <div className={style.leftContainer}>
-          <h1 className={style.header}>
-            <span>LEARN</span> FILIPINO SIGN LANGUAGE & BAYBAYIN{" "}
-            <span>TODAY</span>
-          </h1>
-          <p className={style.subText}>
-            Your hands become the voice that speaks your thoughts.
-          </p>
-          <button className={style.button}>
-            <Link className={style.link} href="/dictionary">
-              Learn Now
-            </Link>
-          </button>
-        </div>
-        <div className={style.rightContainer}>
-          <Image
-            className={style.bannerWidth}
-            src={homeBanner}
-            alt="banner"
-          ></Image>
-        </div>
-      </div>
-      <Team></Team>
+      </section>
 
-      {/* pop up */}
-      <Bihasa isVisible={isVisible} setIsVisible={setIsVisible} />
-      <Dikta isVisible={isVisible1} setIsVisible={setIsVisible1} />
-      <Signayo isVisible={isVisible2} setIsVisible={setIsVisible2} />
-    </div>
+      <section className={style.tools} aria-labelledby="tools-title">
+        <div className={style.sectionHead}>
+          <h2 id="tools-title">Two translators, one for each direction.</h2>
+        </div>
+        <div className={style.toolGrid}>
+          {Object.entries(TOOLS).map(([key, tool]) => (
+            <article key={key} className={style.tool}>
+              <Image className={style.emblem} src={tool.emblem} alt="" sizes="140px" />
+              <div className={style.toolBody}>
+                <p className={style.direction}>{tool.direction}</p>
+                <h3>{tool.name}</h3>
+                <p>{tool.summary}</p>
+                <div className={style.toolActions}>
+                  <Link className="btn btn-primary" href={tool.href}>
+                    Open {tool.name}
+                  </Link>
+                  <button className="btn btn-quiet" onClick={() => setHowTo(key)}>
+                    How it works
+                  </button>
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className={style.learn} aria-labelledby="learn-title">
+        <div className={style.learnInner}>
+          <div className={style.learnText}>
+            <h2 id="learn-title">Learn Filipino Sign Language and Baybayin today.</h2>
+            <p className="lede">
+              The dictionary shows how to sign {SIGN_COUNT} words and phrases, from the alphabet
+              and numbers to greetings, food and getting around town. Every word is also written
+              in Baybayin.
+            </p>
+            <Link className="btn btn-primary" href="/dictionary">
+              Open the dictionary
+            </Link>
+          </div>
+          <ul className={style.stats}>
+            <li>
+              <strong>{SIGN_COUNT}</strong> signs
+            </li>
+            <li>
+              <strong>{CATEGORIES.length}</strong> categories
+            </li>
+            <li>
+              <strong className="baybayin">ᜊᜌ᜔ᜊᜌᜒᜈ᜔</strong> for every word
+            </li>
+          </ul>
+        </div>
+        <div className={style.alphabet}>
+          <Image src={handAlphabet} alt="The Filipino Sign Language alphabet, A to Z" sizes="100vw" />
+        </div>
+      </section>
+
+      <section className={style.team} aria-labelledby="team-title">
+        <div className={style.sectionHead}>
+          <h2 id="team-title">The team behind Tinig.</h2>
+        </div>
+        <TeamGrid />
+      </section>
+
+      {howTo && <HowToDialog tool={TOOLS[howTo]} open onClose={() => setHowTo(null)} />}
+    </>
   );
 }
-
-export default HomePage;
