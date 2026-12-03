@@ -1,10 +1,10 @@
 import Image from "next/image";
 import style from "./team.module.css";
 import aby from "@/assets/teams/ABEGAIL.jpg";
-import trisha from "@/assets/teams/ROMEN.JPG";
+import trisha from "@/assets/teams/ROMEN.jpg";
 import ron from "@/assets/teams/RONALD.jpg";
-import jash from "@/assets/teams/JASHA.JPG";
-import doma from "@/assets/teams/DUMA.JPG";
+import jash from "@/assets/teams/JASHA.jpg";
+import doma from "@/assets/teams/DUMA.jpg";
 import eirand from "@/assets/teams/EIRAND.jpg";
 
 export const TEAM = [

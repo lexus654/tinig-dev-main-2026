@@ -1,14 +1,14 @@
-import Image from "next/image";
 import { toBaybayin } from "filipino-script-translator";
+import SignMedia from "./SignMedia";
 import style from "./signCard.module.css";
 
-// One sign: the animation of how to sign it, the word, and the word in Baybayin.
+// One sign: the looping video of how to sign it, the word, and the word in Baybayin.
 export default function SignCard({ sign, step }) {
   return (
     <figure className={style.card}>
       <div className={style.media}>
         {step != null && <span className={style.step}>{step}</span>}
-        <Image src={sign.image} alt={`How to sign ${sign.name}`} sizes="(max-width: 600px) 45vw, 220px" unoptimized />
+        <SignMedia sign={sign} alt={`How to sign ${sign.name}`} />
       </div>
       <figcaption className={style.caption}>
         <span className={style.word}>{sign.name.toLowerCase()}</span>
